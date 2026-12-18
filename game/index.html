@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternbound — counter the storm, chain the light</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/table-styles.css">
+</head>
+<body>
+<main id="app" aria-label="Lanternbound card game">
+  <section id="title-screen" class="screen">
+    <div class="title-suits" aria-hidden="true"><span class="suit-ember">▲</span><span class="suit-tide">●</span><span class="suit-gale">◆</span><span class="suit-stone">■</span></div>
+    <h1>LANTERN<span>BOUND</span></h1>
+    <p class="tagline">Read the Warden's intent. Counter its suit. Chain the light.</p>
+    <div id="title-fan" aria-hidden="true"></div>
+    <div class="mode-row" role="group" aria-label="Mode and difficulty">
+      <button class="mode-btn selected" data-mode="story">⚑ STORY · 3 WARDENS</button>
+      <button class="mode-btn" data-mode="endless">∞ ENDLESS STORM</button>
+      <button class="diff-btn" data-diff="calm">CALM</button>
+      <button class="diff-btn selected" data-diff="storm">STORM</button>
+      <button class="diff-btn" data-diff="tempest">TEMPEST</button>
+    </div>
+    <div class="howto">
+      <div><b>1 · READ INTENT</b><p>The banner shows the Warden's suit + power before it strikes.</p></div>
+      <div><b>2 · COUNTER SUIT</b><p>▲ Ember ▸ ◆ Gale ▸ ■ Stone ▸ ● Tide ▸ ▲ Ember. Counter = +4 dmg, half the hit blocked.</p></div>
+      <div><b>3 · CHAIN + DRAFT</b><p>Same-suit plays grow your Chain ×. Win a duel, draft 1 of 3 relics.</p></div>
+    </div>
+    <button id="start-btn">▶ &nbsp;LIGHT THE LANTERN&nbsp; <kbd>Enter</kbd></button>
+    <p class="keys">Mouse: click a card &nbsp;·&nbsp; Keys <kbd>1</kbd>–<kbd>5</kbd> play &nbsp;·&nbsp; <kbd>Space</kbd> end turn &nbsp;·&nbsp; <kbd>M</kbd> mute</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="boss-bar">
+      <div id="boss-face" aria-hidden="true">♜</div>
+      <div id="boss-id"><div id="boss-name">WARDEN OF GALES</div><div class="hp-track"><div id="boss-hp-fill"></div><span id="boss-hp-text">HP 34 / 34</span></div></div>
+      <div id="intent-banner"><small>⚠ WARDEN INTENT — COUNTER IT</small><strong id="intent-text">◆ GALE · STRIKE 9</strong><em id="intent-hint">Play ▲ EMBER to counter</em></div>
+      <div id="wave-box"><small id="wave-label">DUEL 2 / 3</small><strong id="score-text">SCORE 0</strong><small id="deck-text">DECK 14 · DISCARD 6</small></div>
+    </header>
+    <div class="hand-label">WARDEN HAND — face up, read it</div>
+    <div id="opponent-hand" class="hand-row"></div>
+    <div id="center-row">
+      <div id="relic-box"><small>RELICS DRAFTED</small><div id="relic-chips"></div></div>
+      <div id="played-zone"><small>LAST PLAYED</small><div id="played-cards"></div><div id="battle-log">Your move, Keeper.</div></div>
+      <div id="chain-box"><small>CHAIN COMBO</small><strong id="chain-text">×1</strong><div id="chain-pips"></div><small id="chain-hint">same suit = +1 chain</small></div>
+    </div>
+    <div id="player-bar">
+      <div id="player-hp">♥ HP <b id="player-hp-text">26 / 30</b><span class="hp-track small"><span id="player-hp-fill"></span></span></div>
+      <div id="block-box">⛨ BLOCK <b id="block-text">0</b></div>
+      <div id="energy-box">ENERGY <span id="energy-pips"></span></div>
+      <button id="end-turn-btn">END TURN ▸ <kbd>Space</kbd></button>
+    </div>
+    <div id="player-hand" class="hand-row"></div>
+  </section>
+
+  <section id="draft-screen" class="screen hidden">
+    <h2>DUEL WON — DRAFT A RELIC</h2>
+    <p class="tagline">Choose 1 of 3. It stays lit for every duel after.</p>
+    <div id="draft-choices"></div>
+    <p class="keys">Click, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div id="end-flourish" aria-hidden="true"></div>
+    <div id="end-icon">☀</div>
+    <h2 id="end-title">THE LIGHT HOLDS</h2>
+    <p id="end-subtitle" class="tagline">All three Wardens scattered. The harbour sleeps safe.</p>
+    <div id="end-stats"></div>
+    <button id="again-btn">↻ &nbsp;PLAY AGAIN&nbsp; <kbd>Enter</kbd></button>
+  </section>
+</main>
+<script type="module" src="js/game-main.js"></script>
+</body>
+</html>
