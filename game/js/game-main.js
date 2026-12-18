@@ -85,42 +85,48 @@ function wireKeyboard() {
   });
 }
 
-// A rich mid-duel moment for the cover: duel 2, two relics drafted, chain ×3 lit,
-// a counter card glowing against a big telegraphed Gale intent.
+// A rich mid-duel moment for the cover, exactly reachable in a normal run:
+// duel 3 of 3 (so two relics drafted, one after each won duel), turn 2, chain ×3
+// lit, a counter card glowing against a big telegraphed Gale intent. Every number
+// is one the engine itself produces: Gale Sails draws 6, three Ember plays plus
+// Kindle's draw leave 4 in hand (deck 16 + discard 9 + hand 4 = the 29-card deck),
+// counter damage includes Brass Lens (+3), energy is 3 − 1 − 1 − 0 + 1 (Kindle).
 function stageCoverState() {
   state = createRun({ mode: 'story', difficulty: 'storm', seed: 777 });
-  state.duelIndex = 1;
-  state.relics = [RELICS[0], RELICS[1]];
+  state.duelIndex = 2;
+  state.relics = [RELICS[0], RELICS[3]]; // Brass Lens, Gale Sails
   startDuel(state);
-  state.warden.hp = 23; state.player.hp = 24; state.player.block = 6;
-  state.score = 1840; state.turn = 4; state.energy = 2; state.chain = 3; state.chainSuit = 'ember';
-  state.countersLanded = 5; state.bestChain = 3;
-  state.intent = { suit: 'gale', power: 9, kind: 'strike',
-    label: '◆ GALE · STRIKE 9', hint: 'Play ▲ EMBER to counter — half blocked, +4 dmg' };
+  state.warden.hp = 18; state.player.hp = 19; state.player.block = 6;
+  state.score = 1920; state.turn = 2; state.energy = 2; state.chain = 3; state.chainSuit = 'ember';
+  state.countersLanded = 8; state.bestChain = 3;
+  state.intent = { suit: 'gale', power: 11, kind: 'strike',
+    label: '◆ GALE · STRIKE 11', hint: 'Play ▲ EMBER to counter — half blocked, +4 dmg' };
   state.wardenHand = [
-    { name: 'Howling Cut', suit: 'gale', cost: 2, power: 9, kind: 'strike', extra: '← the intent', isIntent: true },
+    { name: 'Howling Cut', suit: 'gale', cost: 2, power: 11, kind: 'strike', extra: '← the intent', isIntent: true },
     { name: 'Drowning Bell', suit: 'tide', cost: 3, power: 12, kind: 'strike', extra: 'may come next' },
     { name: 'Granite Verdict', suit: 'stone', cost: 2, power: 10, kind: 'strike', extra: 'may come next' },
     { name: 'Storm Shear', suit: 'gale', cost: 1, power: 6, kind: 'strike', extra: 'may come next' },
   ];
-  state.hand = [byName('Flare Uppercut'), byName('Cinder Jab'), byName('Bulwark'),
+  state.hand = [byName('Flare Uppercut'), byName('Bulwark'),
     byName('Riptide Coil'), byName('Cyclone Waltz')];
   state.played = [
-    { ...byName('Cinder Jab'), dealt: 5, isCounter: false, chain: 1 },
-    { ...byName('Ember Aegis'), dealt: 6, isCounter: true, chain: 2 },
-    { ...byName('Kindle'), dealt: 0, isCounter: true, chain: 3 },
+    { ...byName('Cinder Jab'), dealt: 12, isCounter: true, chain: 1 },
+    { ...byName('Ember Aegis'), dealt: 9, isCounter: true, chain: 2 },
+    { ...byName('Kindle'), dealt: 7, isCounter: true, chain: 3 },
   ];
-  state.log = '★ COUNTER! Ember Aegis broke the Gale intent · Chain ×3 — keep the Ember suit lit!';
-  state.deck = state.deck.slice(0, 14); state.discard = state.discard.slice(0, 6);
-  while (state.discard.length < 6) state.discard.push(byName('Tide Lash'));
+  state.log = '★ COUNTER! Kindle breaks the GALE intent for 7 · Chain ×3';
+  state.deck = state.deck.slice(0, 16);
+  state.discard = ['Tide Lash', 'Gale Slash', 'Stone Fist', 'Zephyr Veil', 'Lantern Oil',
+    'Cinder Jab', 'Ember Aegis', 'Kindle', 'Second Wind'].map(byName);
   refresh(false);
 }
 function stageEndState(won) {
   state = createRun({ mode: 'story', difficulty: 'storm', seed: 4242 });
   state.duelIndex = won ? 2 : 1;
-  state.relics = [RELICS[0], RELICS[3]];
+  // Reachable relic counts: two drafted by duel 3, only one by duel 2.
+  state.relics = won ? [RELICS[0], RELICS[3]] : [RELICS[0]];
   startDuel(state);
-  state.score = won ? 4120 : 1690;
+  state.score = won ? 4120 : 1180;
   state.countersLanded = won ? 11 : 6;
   state.bestChain = won ? 5 : 3;
   state.phase = won ? 'won' : 'lost';
